@@ -1309,3 +1309,61 @@ form select { box-sizing: border-box; max-width: 100%; }
 
 /* El título del hero pasó de <div> a <h1>: mismo aspecto que antes. */
 h1.title { color: inherit; font-weight: inherit; }
+
+/* --- Equipo real (02-12-2026) ------------------------------------------------
+   Siete profesionales en tarjetas parejas: foto 4:5, nombre, profesión y un
+   botón «Pedir hora» que abre WhatsApp con el nombre de la persona ya escrito.
+   En celular la tarjeta se vuelve una fila (foto a la izquierda) para que la
+   lista completa se lea sin tanto scroll. */
+.adv-pro { display: flex; flex-direction: column; padding: 24px; border-radius: 32px; text-align: center; scroll-margin-top: 120px; }
+.adv-pro .image { aspect-ratio: 4 / 5; margin-bottom: 20px; overflow: hidden; }
+.adv-pro .image img { display: block; }
+.adv-pro .sub { margin-bottom: 16px; }
+.adv-pro__texto { display: flex; flex: 1; flex-direction: column; align-items: center; }
+.adv-pro__lista { width: 100%; margin: 0 0 20px; padding: 0; list-style: none; color: var(--neutral-300); font-size: 15px; line-height: 1.45; text-align: start; }
+.adv-pro__lista li { position: relative; margin-bottom: 6px; padding-left: 18px; }
+.adv-pro__lista li::before { content: ""; position: absolute; top: .5em; left: 0; width: 8px; height: 8px; border-radius: 50%; background: #9FD412; }
+.adv-pro__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; margin-top: auto; padding: 10px 22px; border-radius: 999px;
+  background: #9FD412; color: #012A47; font-weight: 600; line-height: 1.2;
+}
+.adv-pro__cta:hover, .adv-pro__cta:focus-visible { background: #B5E43A; color: #012A47; }
+.adv-pro__cta .icon { font-size: 20px; }
+.adv-equipo-registro { max-width: 640px; margin: 16px auto 0; color: rgba(255, 255, 255, .86); font-size: 15px; text-align: center; }
+.adv-equipo-registro a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 575px) {
+  .adv-pro { flex-direction: row; align-items: flex-start; gap: 16px; padding: 16px; border-radius: 24px; text-align: start; }
+  .adv-pro .image { flex: 0 0 104px; width: 104px; margin-bottom: 0; border-radius: 18px; }
+  .adv-pro .image img { border-radius: 18px; }
+  .adv-pro__texto { align-items: flex-start; }
+  .adv-pro .name { justify-content: flex-start; }
+  .adv-pro .sub { margin-bottom: 10px; }
+  .adv-pro__lista { margin-bottom: 14px; font-size: 14px; }
+  .adv-pro__cta { min-height: 44px; padding: 8px 18px; }
+}
+
+/* «Te atiende»: quién atiende cada especialidad, con su foto chica. */
+.adv-atiende { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; --atiende-texto: #012A47; --atiende-suave: var(--secondary); }
+.adv-atiende--oscuro { --atiende-texto: #fff; --atiende-suave: var(--neutral-300); }
+.adv-atiende__rotulo { flex-basis: 100%; color: var(--atiende-suave); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.adv-atiende__pro { display: inline-flex; align-items: center; gap: 10px; color: var(--atiende-texto); line-height: 1.25; }
+.adv-atiende__pro img { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #9FD412; }
+.adv-atiende__pro strong { display: block; font-weight: 600; }
+.adv-atiende__pro small { display: block; color: var(--atiende-suave); font-size: 14px; }
+.adv-atiende__pro:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Página de especialidad: tarjeta grande de quien atiende. */
+.adv-atiende-grande {
+  display: flex; align-items: center; gap: 32px; padding: 28px; border-radius: 32px; background-color: var(--neutral-100);
+  box-shadow: 0 7.77px 16px 0 rgba(0, 0, 0, .06), 0 3px 3px 0 rgba(0, 0, 0, .1), 0 -8px 0 0 rgba(0, 0, 0, .05) inset, 0 4px 0 0 rgba(255, 255, 255, .6) inset;
+}
+.adv-atiende-grande > img { flex: 0 0 200px; width: 200px; height: 250px; border-radius: 24px; object-fit: cover; }
+.adv-atiende-grande .adv-atiende__rotulo { color: var(--secondary); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.adv-atiende-grande__nombre { margin: 6px 0 4px; }
+.adv-atiende-grande .adv-pro__lista { color: var(--secondary); }
+.adv-atiende-grande .adv-pro__cta { margin-top: 4px; }
+@media (max-width: 575px) {
+  .adv-atiende-grande { flex-direction: column; align-items: flex-start; gap: 20px; padding: 20px; }
+  .adv-atiende-grande > img { width: 100%; height: auto; flex-basis: auto; aspect-ratio: 4 / 5; }
+}
